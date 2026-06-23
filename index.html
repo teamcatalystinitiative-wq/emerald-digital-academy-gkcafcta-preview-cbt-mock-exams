@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emerald Digital Academy - General Knowledge / Current Affairs / FCTA Review</title>
+<style>
+:root{
+ --bg1:#07150f; --bg2:#0b2018; --shell:#0c1d16; --line:rgba(255,255,255,.12);
+ --text:#effff8; --muted:#c7dfd3; --panel:rgba(255,255,255,.08); --panel2:rgba(255,255,255,.12);
+ --emerald:#0f9f64; --emerald2:#0b7d4e; --danger:#cf2f2f;
+ --blue:#1749a8; --yellow:#d6a41d; --green:#0f7a3a; --grey:#687078;
+ --tray:#f0fff9; --trayText:#0b1c15; --trayLine:rgba(11,28,21,.12);
+ --shadow:0 18px 40px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);min-height:100vh}
+.hidden{display:none!important}
+.shell{max-width:1320px;margin:0 auto;padding:18px}
+.hero{background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(16,185,129,.08),rgba(59,130,246,.10));
+ border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.hero h1{margin:0;font-size:clamp(1.5rem,2.8vw,2.4rem)}
+.hero p{margin:8px 0 0;color:var(--muted)} .credit{margin-top:12px;font-size:.95rem;color:#e7fff5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.auth-card{max-width:760px;margin:18px auto}
+.start-btn,.ghost-btn,.finish-btn,.nav-btn{border:none;border-radius:16px;padding:14px 18px;font-weight:800;cursor:pointer}
+.start-btn,.nav-btn{background:linear-gradient(135deg,var(--emerald),var(--emerald2));color:#fff}
+.ghost-btn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.finish-btn{background:linear-gradient(135deg,#ef4444,#a91d1d);color:#fff}
+.notice{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05);color:var(--muted);margin-top:12px}
+.dashboard{position:sticky;top:10px;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;margin:16px 0}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:84px}
+.metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.metric .value{font-weight:800;font-size:1.05rem;line-height:1.3}
+.timer{background:rgba(23,73,168,.18);border-color:rgba(23,73,168,.3)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+.question-card{background:var(--tray);color:var(--trayText);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:20px;box-shadow:var(--shadow);min-height:520px}
+.qmeta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;color:#315348;font-weight:700;flex-wrap:wrap}
+.qtext{font-size:1.12rem;line-height:1.7;margin:0 0 16px;word-break:break-word}
+.options{display:grid;gap:12px}
+.option{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--trayLine);border-radius:18px;padding:14px;cursor:pointer;transition:.16s}
+.option:hover{transform:translateY(-1px);box-shadow:0 10px 18px rgba(0,0,0,.06)}
+.option input{margin-top:4px;accent-color:var(--emerald)} .option.selected{outline:2px solid rgba(15,159,100,.35)}
+.nav-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.palette-card{background:rgba(255,255,255,.92);color:#0b1c15;border-radius:24px;padding:16px;box-shadow:var(--shadow);position:sticky;top:110px}
+.palette-card h3{margin:0 0 10px}
+.palette-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pill{width:100%;aspect-ratio:1;border-radius:14px;border:none;color:#fff;font-weight:800;cursor:pointer;background:var(--grey)}
+.pill.current{background:var(--blue)} .pill.answered{background:var(--green)}
+.pill.visited{background:var(--yellow);color:#1b1b1b}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:.88rem;color:#315348}
+.legend-item{display:flex;gap:8px;align-items:center}.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.current{background:var(--blue)} .dot.answered{background:var(--green)} .dot.visited{background:var(--yellow)}
+.result-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.result-metric{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:18px;padding:14px}
+.result-metric h4{margin:0;color:var(--muted);font-size:.84rem}.result-metric p{margin:8px 0 0;font-size:1.35rem;font-weight:800}
+.review-item{margin-top:14px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.tag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 6px 0 0;border:1px solid var(--line);background:rgba(255,255,255,.08)}
+.correct{background:rgba(15,122,58,.22);border-color:rgba(15,122,58,.45)}
+.wrong{background:rgba(207,47,47,.22);border-color:rgba(207,47,47,.45)}
+.missed{background:rgba(214,164,29,.22);border-color:rgba(214,164,29,.45);color:#f6e28a}
+.footer{padding:18px 0 32px;text-align:center;color:var(--muted)}
+@media (max-width: 980px){
+ .layout{grid-template-columns:1fr}
+ .palette-card{position:static}
+ .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard .finish-btn{grid-column:1/-1;min-height:62px}
+}
+@media (max-width: 640px){
+ html,body{overflow-x:hidden}
+ .shell{padding:10px}
+ .hero,.card,.question-card,.palette-card{padding:16px;border-radius:20px}
+ .dashboard{position:static;grid-template-columns:1fr}
+ .qtext{font-size:1rem}
+ .nav-row{grid-template-columns:1fr 1fr}
+ .palette-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ button,input{font-size:16px}
+}
+</style></head>
+<body>
+<div class="shell">
+  <section class="hero">
+    <h1>Emerald Digital Academy</h1>
+    <p>General Knowledge / Current Affairs / FCTA &amp; Its Operations</p>
+    <div class="credit">Review Version • Created by Jacinta Njideka Ewuzie</div>
+  </section>
+  <section id="startView" class="card auth-card">
+    <h2 style="margin-top:0">Review Mode</h2>
+    <p style="color:var(--muted)">Use this version for answer study and practice.</p>
+    <div style="margin-top:16px"><button class="start-btn" id="startBtn">Start Review</button></div>
+  </section>
+  <section id="examView" class="hidden">
+    <div class="dashboard">
+      <div class="metric"><span class="label">Mode</span><div class="value">Review / Practice</div></div>
+      <div class="metric"><span class="label">Questions</span><div class="value">50</div></div>
+      <div class="metric"><span class="label">Answered</span><div class="value" id="answeredCount">0</div></div>
+      <div class="metric timer"><span class="label">Review</span><div class="value">Untimed</div></div>
+      <button class="finish-btn" id="finishBtn">Show Summary</button>
+    </div>
+    <div class="layout">
+      <div class="question-card">
+        <div class="qmeta"><span id="qNumber">Question 1 of 50</span><span id="visitState">Not answered</span></div>
+        <p class="qtext" id="qText"></p>
+        <div class="options" id="optionsBox"></div>
+        <div id="feedbackBox" class="notice hidden"></div>
+        <div class="nav-row">
+          <button class="ghost-btn" id="prevBtn">Previous</button>
+          <button class="nav-btn" id="nextBtn">Next</button>
+        </div>
+      </div>
+      <aside class="palette-card">
+        <h3>Question Palette</h3>
+        <div class="palette-grid" id="palette"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="dot answered"></span> Answered</div>
+          <div class="legend-item"><span class="dot current"></span> Current</div>
+          <div class="legend-item"><span class="dot visited"></span> Visited</div>
+          <div class="legend-item"><span class="dot"></span> Unanswered</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="resultView" class="hidden card auth-card">
+    <h2 style="margin-top:0">Review Summary</h2>
+    <div class="result-grid">
+      <div class="result-metric"><h4>Score</h4><p id="score"></p></div>
+      <div class="result-metric"><h4>Percentage</h4><p id="percent"></p></div>
+      <div class="result-metric"><h4>Correct</h4><p id="correctTotal"></p></div>
+      <div class="result-metric"><h4>Wrong</h4><p id="wrongTotal"></p></div>
+      <div class="result-metric"><h4>Unanswered</h4><p id="blankTotal"></p></div>
+    </div>
+    <div style="margin-top:16px"><button class="start-btn" id="retakeBtn">Restart Review</button></div>
+  </section>
+</div>
+<script>
+const QUESTIONS_SRC = [{"id": 1, "question": "A newly appointed senior official in the FCTA is assigned to lead the secretariat responsible for food security and rural livelihoods. Who is the current Mandate Secretary for this unit?", "options": {"A": "Mr. Ibrahim Geidam", "B": "Bitrus Lawrence Garki", "C": "Dr. Adedolapo A. Fasawe", "D": "Hon. Abdullahi Suleiman Ango"}, "correctAnswer": "D", "explanation": "Hon. Abdullahi Suleiman Ango officially assumed office as the Mandate Secretary for the Agriculture and Rural Development Secretariat (ARDS) following a recent administrative reshuffle.", "reference": ""}, {"id": 2, "question": "According to the 2026 Federal Government Proposed Budget assumptions, what is the projected daily oil production volume Nigeria aims to achieve?", "options": {"A": "1.60 million bpd", "B": "1.40 million bpd", "C": "1.84 million bpd", "D": "2.25 million bpd"}, "correctAnswer": "C", "explanation": "The 2026 fiscal framework is built on a key assumption of 1.84 million barrels per day, despite an actual average of 1.6 mbpd in the preceding year.", "reference": ""}, {"id": 3, "question": "During a statutory meeting of a Public Sector Entity, a member declares a conflict of interest regarding a proposed contract. According to the Governance Code, how should this member be treated for the purposes of the quorum?", "options": {"A": "They must be physically removed from the room and excluded from the count.", "B": "They shall not vote on the conflict but shall still count towards the quorum.", "C": "They can participate in the count only if the Chairperson grants a written waiver.", "D": "The quorum is automatically voided for that specific agenda item."}, "correctAnswer": "B", "explanation": "Recommended practice 4.2.5 of the Nigeria Public Sector Governance Code states that members with conflicts should not participate or vote, but they still count towards the quorum.", "reference": ""}, {"id": 4, "question": "Under the \"Capability Building and Talent Management\" pillar of FCSSIP-25, which specific programme is designed to institutionalise succession planning and talent development in the FCT?", "options": {"A": "FCT-LEAD-P", "B": "FCT-SMAT-P", "C": "FCT-Digital-J", "D": "FCT-SPSO-T"}, "correctAnswer": "A", "explanation": "The FCT Leadership Enhancement and Development Programme (FCT-LEAD-P) is a flagship initiative to strengthen leadership capacity and ensure a \"future-ready\" civil service.", "reference": ""}, {"id": 5, "question": "Today marks a historic moment for transboundary water cooperation in Africa as the Nile Basin Cooperative Framework Agreement (CFA) officially enters into force. On what date did this occur?", "options": {"A": "4 September 2024", "B": "1 January 2025", "C": "13 October 2024", "D": "22 June 2026"}, "correctAnswer": "C", "explanation": "The Agreement on the Nile River Basin Cooperative Framework (CFA) officially entered into force on 13 October 2024.", "reference": ""}, {"id": 6, "question": "A Director in a Federal Ministry is supervising the transition from physical filing to a digitized Human Resource Information Management System. Which specific pillar of the FCSSIP-25 reform agenda does this activity primarily support?", "options": {"A": "Pillar 1: Capability Building and Talent Management", "B": "Pillar 2: Institutionalising a Performance Management System", "C": "Pillar 5: Digitalisation of Records and Processes", "D": "Pillar 3: IPPIS-HR and Payroll Management"}, "correctAnswer": "C", "explanation": "Pillar 5 of FCSSIP-25 drives the transition from a paper-based to a paperless government by digitising records and automating workflows.", "reference": ""}, {"id": 7, "question": "Under the newly approved 48-team format for the 2026 FIFA World Cup™, how many \"best third-place\" teams will advance from the group stage to the knockout Round of 32?", "options": {"A": "Four teams", "B": "Eight teams", "C": "Six teams", "D": "Twelve teams"}, "correctAnswer": "B", "explanation": "In the expanded format featuring 12 groups of four, the top two teams from each group and the eight best third-place teams qualify for the Round of 32.", "reference": ""}, {"id": 8, "question": "Which Nigerian city was officially designated by the African Union (AU) as the 2025 African Capital of Culture?", "options": {"A": "Lagos", "B": "Calabar", "C": "Abuja", "D": "Kano"}, "correctAnswer": "C", "explanation": "The African Union named Abuja the African Capital of Culture for 2025 in recognition of Nigeria's creative industry and cultural influence.", "reference": ""}, {"id": 9, "question": "An employee in a federal agency notices a superior misusing project funds and wishes to report the matter. Under the Nigeria Public Sector Governance Code, what specific policy must the agency have in place to protect this individual?", "options": {"A": "Whistleblowing Policy", "B": "Transparency and Disclosure Mandate", "C": "Ethical Compliance Framework", "D": "Management of Conflict of Interest"}, "correctAnswer": "A", "explanation": "The Code requires Public Sector Entities to implement a whistleblowing policy that allows individuals to report wrongdoing without fear of retaliation.", "reference": ""}, {"id": 10, "question": "President Bola Tinubu recently commissioned \"Emmanuel Ogala Boulevard\" as part of the infrastructure drive in the FCT. Which specific road project number does this boulevard correspond to?", "options": {"A": "Arterial Road N16", "B": "Arterial Road N20", "C": "Collector Road CN2", "D": "Important Local Street ILS-5"}, "correctAnswer": "C", "explanation": "Collector Road CN2 in Katampe District was formally named Emmanuel Ogala Boulevard during its commissioning in June 2026.", "reference": ""}, {"id": 11, "question": "Within the FCDA structure, which department is described as the \"apex\" body for creating layout plans that pivot all other physical development functions?", "options": {"A": "Engineering Services Department", "B": "Department of Development Control", "C": "Department of Urban and Regional Planning", "D": "Public Building Department"}, "correctAnswer": "C", "explanation": "The Department of Urban and Regional Planning is the apex body whose functions pivot all other physical development departments in the FCT.", "reference": ""}, {"id": 12, "question": "In the history of African geography, the Orange River was originally known by which name before being renamed by a Dutch explorer in 1779?", "options": {"A": "Draa River", "B": "Gariep River", "C": "Vaal River", "D": "Kuiseb River"}, "correctAnswer": "B", "explanation": "The Orange River was originally known as the Gariep River before being renamed by Colonel Robert Gordon in 1779.", "reference": ""}, {"id": 13, "question": "On March 27, 2026, the Nigerian government launched a centralized digital platform to integrate key agencies and streamline trade. What is the name of this platform?", "options": {"A": "National Single Window (NSW)", "B": "Trade-Link Nigeria", "C": "Customs Digital Gateway", "D": "Nigeria Revenue Service (NRS)"}, "correctAnswer": "A", "explanation": "The National Single Window (NSW) was established to reduce trade clearance times and costs while improving global competitiveness.", "reference": ""}, {"id": 14, "question": "Within the operational structure of the FCT Civil Service Commission, which specific units are mandated to report directly to the Chairman?", "options": {"A": "Internal Audit, Procurement, Information, Servicom, and Legal", "B": "Finance and Accounts, ICT, and Administration", "C": "Recruitment, Examination, and Discipline", "D": "Area Council Services, STDD, and AGIS"}, "correctAnswer": "A", "explanation": "The Commission’s structure includes five specialized units (Audit, Procurement, Information, Servicom, and Legal) that report directly to the Chairman.", "reference": ""}, {"id": 15, "question": "Under the 2025 tax reforms, what is the new income threshold below which individuals are exempted from paying personal income tax in Nigeria?", "options": {"A": "N500,000", "B": "N1,000,000", "C": "N800,000", "D": "N2,000,000"}, "correctAnswer": "C", "explanation": "The new tax regime provides relief by exempting individuals with a taxable profit of N800,000 or less per annum from taxation.", "reference": ""}, {"id": 16, "question": "Which host city will feature 9 matches during the 2026 FIFA World Cup™, the highest number among all participating stadiums?", "options": {"A": "Dallas (AT&T Stadium)", "B": "New York New Jersey", "C": "Los Angeles", "D": "Mexico City"}, "correctAnswer": "A", "explanation": "Dallas Stadium has been allocated 9 matches, more than any other host city in the 2026 tournament.", "reference": ""}, {"id": 17, "question": "Following the implementation of the 2018 Establishment Act, on what specific date was the Federal Capital Territory Civil Service Commission (FCT CSC) officially inaugurated?", "options": {"A": "13 December 2023", "B": "10 May 2024", "C": "18 March 2024", "D": "24 April 2024"}, "correctAnswer": "C", "explanation": "The FCT CSC came into existence on 18 March 2024, marking a historic milestone in the institutional development of the FCT civil service.", "reference": ""}, {"id": 18, "question": "An employee in a public agency reports a case of project funds being diverted. According to the Nigeria Public Sector Governance Code, the official's duty to justify their decisions and actions is known as:", "options": {"A": "Integrity", "B": "Accountability", "C": "Objectivity", "D": "Selflessness"}, "correctAnswer": "B", "explanation": "Accountability requires public officials to be answerable for their decisions and actions and to justify them to the public.", "reference": ""}, {"id": 19, "question": "In the 2026 Federal Government Proposed Budget, what total amount is provisioned for \"Debt Servicing\"?", "options": {"A": "N10.75 trillion", "B": "N23.21 trillion", "C": "N5.36 trillion", "D": "N15.91 trillion"}, "correctAnswer": "D", "explanation": "Debt servicing is a massive component of the 2026 fiscal framework, with an allocation of N15.91 trillion.", "reference": ""}, {"id": 20, "question": "A major administrative overhaul occurred on 31 December 2004 regarding the management of the capital. What was the core change?", "options": {"A": "The FCDA was granted full autonomy from the Minister.", "B": "The six area councils were merged into a single municipal government.", "C": "The Ministry of the FCT was scrapped and replaced by the FCTA.", "D": "The FCT Civil Service Commission was officially established."}, "correctAnswer": "C", "explanation": "President Olusegun Obasanjo dissolved the Ministry of the FCT on 31 December 2004 and established the FCTA to reduce bureaucracy.", "reference": ""}, {"id": 21, "question": "In June 2026, FIFA hosted an onboarding session for specialized personnel to prepare for the tournament. In which city was the Doping Control Officers Summit held?", "options": {"A": "Toronto", "B": "Mexico City", "C": "Miami", "D": "Dallas"}, "correctAnswer": "C", "explanation": "FIFA hosted the onboarding session and summit for Doping Control Officers at its headquarters in Miami on June 8, 2026.", "reference": ""}, {"id": 22, "question": "Under the FCSSIP-25 reform agenda, the Federal Civil Service is transitioning away from the Annual Performance Evaluation Report (APER). What objective framework is replacing it?", "options": {"A": "Standard Operating Procedure (SOP)", "B": "Leadership Enhancement Programme (LEAD-P)", "C": "Performance Management System (PMS)", "D": "Integrated Personnel and Payroll System (IPPIS)"}, "correctAnswer": "C", "explanation": "Pillar 2 of FCSSIP-25 focuses on institutionalising a PMS that uses Key Performance Indicators (KPIs) for objective appraisals.", "reference": ""}, {"id": 23, "question": "To address rising kidnapping cases, the FCTA reactivated the joint security task force known as \"Operation Sweep Abuja\" on which specific date?", "options": {"A": "March 18, 2024", "B": "May 15, 2026", "C": "January 1, 2026", "D": "December 17, 2025"}, "correctAnswer": "B", "explanation": "\"Operation Sweep Abuja\" was reactivated on May 15, 2026, to curb kidnapping and other criminal activities in the capital.", "reference": ""}, {"id": 24, "question": "In February 2023, the African Union Assembly adopted a revised statute that fundamentally changed the legal standing of which body?", "options": {"A": "The Pan-African Parliament", "B": "Africa Centres for Disease Control and Prevention (Africa CDC)", "C": "The African Medicines Agency (AMA)", "D": "The Peace and Security Council (PSC)"}, "correctAnswer": "B", "explanation": "The Africa CDC became an autonomous health institution of the Union with its own judicial personality in February 2023.", "reference": ""}, {"id": 25, "question": "A fan is seeking the most affordable entry point for the 2026 World Cup matches. According to FIFA ticketing categories, which category represents the lowest price tier?", "options": {"A": "Category 1", "B": "Category 2", "C": "Category 3", "D": "Category 4"}, "correctAnswer": "D", "explanation": "Category 4 remains the most affordable entry point, although these seats are often in the highest sections of the stadium.", "reference": ""}, {"id": 26, "question": "President Bola Tinubu recently approved a historic bureaucratic reform for the FCT", "options": {"A": "Who was appointed as the pioneer Head of Civil Service for the FCT? A. Atang Udo Samuel", "B": "Mr. Olusade Adesola", "C": "Mrs. Nancy Nathan", "D": "Engr. Richard Dauda"}, "correctAnswer": "A", "explanation": "President Tinubu approved the appointment of Atang Udo Samuel as the pioneer Head of Civil Service for the FCTA.", "reference": ""}, {"id": 27, "question": "Within the 2026 Federal Government Proposed Budget, a significant portion of Service Wide Votes is dedicated to financial stability. What amount is provisioned for \"2024 Outstanding Contractor's Liabilities\"?", "options": {"A": "N1.70 trillion", "B": "N1.37 trillion", "C": "N150.00 billion", "D": "N845.28 billion"}, "correctAnswer": "A", "explanation": "The 2026 budget includes a N1.70 trillion provision for outstanding liabilities owed to contractors from 2024.", "reference": ""}, {"id": 28, "question": "Under the African Union’s Agenda 2063 flagship projects, which city is the designated headquarters for the proposed African Central Bank (ACB)?", "options": {"A": "Addis Ababa, Ethiopia", "B": "Accra, Ghana", "C": "Abuja, Nigeria", "D": "Cairo, Egypt"}, "correctAnswer": "C", "explanation": "The African Central Bank is an Agenda 2063 project planned to be headquartered in Abuja, Nigeria.", "reference": ""}, {"id": 29, "question": "A team in the FCDA is tasked with the valuation and monitoring of \"Crops & Econ. Trees\" during land acquisition. Within the FCDA organogram, which directorate does this unit fall under?", "options": {"A": "Department of Land Administration", "B": "Department of Resettlement and Compensation", "C": "Department of Urban and Regional Planning", "D": "Department of Survey and Mapping"}, "correctAnswer": "B", "explanation": "According to the FCDA Organogram, the Director of Resettlement and Compensation oversees the valuation of crops and economic trees.", "reference": ""}, {"id": 30, "question": "Morocco officially rejoined the African Union in January 2017. In which year did it originally withdraw from the AU's predecessor, the OAU?", "options": {"A": "1963", "B": "1991", "C": "1984", "D": "2002"}, "correctAnswer": "C", "explanation": "Morocco withdrew from the OAU in 1984 following the admission of the Sahrawi Arab Democratic Republic.", "reference": ""}, {"id": 31, "question": "Under the structural framework of the Abuja Metropolitan Management Council (AMMC), which authority holds the power to appoint the Director-General?", "options": {"A": "The FCT Minister", "B": "The FCT Head of Service", "C": "The President of Nigeria", "D": "The FCDA Executive Secretary"}, "correctAnswer": "C", "explanation": "While the AMMC is part of the FCTA structure, its Director-General is appointed directly by the President.", "reference": ""}, {"id": 32, "question": "A Federal Ministry is drafting its implementation strategy for the final phase of civil service reforms. By what mandatory deadline must all MDAs complete the full transition to digitalized operations?", "options": {"A": "June 2026", "B": "December 2025", "C": "January 2027", "D": "December 2024"}, "correctAnswer": "B", "explanation": "The Federal Government set a clear deadline of December 2025 for the complete digitalization of the federal civil service.", "reference": ""}, {"id": 33, "question": "The 2026 ECOWAS \"Compact of the Future of Regional Integration\" strategy includes a specific target for women's representation in leadership. What is this target?", "options": {"A": "30 per cent", "B": "40 per cent", "C": "50 per cent", "D": "25 per cent"}, "correctAnswer": "B", "explanation": "The social inclusion pillar of the 2026 ECOWAS survival strategy seeks to raise women's representation in leadership to 40 per cent.", "reference": ""}, {"id": 34, "question": "According to the Federal Capital Territory Civil Service Commission (Establishment) Act 2018, which official is designated as the \"Chief Accounting Officer\" of the Commission?", "options": {"A": "The Secretary to the Commission", "B": "The FCT Minister", "C": "The Chairman of the Commission", "D": "The FCT Head of Service"}, "correctAnswer": "A", "explanation": "Section 14(2)(a) of the Act specifies that the Secretary to the Commission serves as the Chief Accounting Officer.", "reference": ""}, {"id": 35, "question": "For standard match tickets during the FIFA World Cup 2026™, how are sales handled during the \"Last-Minute Sales Phase\" that began in April 2026?", "options": {"A": "On a first-come, first-served basis", "B": "Via a randomized selection lottery", "C": "Through an auction system for the highest bidder", "D": "Exclusive availability to citizens of host nations"}, "correctAnswer": "A", "explanation": "Tickets in the last-minute phase are sold on a first-come, first-served basis with instant confirmation.", "reference": ""}, {"id": 36, "question": "President Bola Tinubu recently approved the appointment of how many Permanent Secretaries for the FCTA Secretariats?", "options": {"A": "Five Permanent Secretaries", "B": "Eight Permanent Secretaries", "C": "Ten Permanent Secretaries", "D": "One Permanent Secretary"}, "correctAnswer": "C", "explanation": "The President approved the appointment of the FCT's first Head of Service and 10 Permanent Secretaries.", "reference": ""}, {"id": 37, "question": "A team in the FCTA is described as a \"one-stop shop\" for all land matters, providing geo-spatial data infrastructure for the Territory. What is the name of this agency?", "options": {"A": "Abuja Geographical Information System (AGIS)", "B": "Federal Capital Development Authority (FCDA)", "C": "Abuja Metropolitan Management Council (AMMC)", "D": "Department of Development Control"}, "correctAnswer": "A", "explanation": "AGIS serves as the centralized hub for land acquisition and revenue collection in the FCT.", "reference": ""}, {"id": 38, "question": "Regarding the geography of the continent, which African river is classified as the deepest in the world and the only one to cross the equator twice?", "options": {"A": "Nile River", "B": "Niger River", "C": "Congo River", "D": "Zambezi River"}, "correctAnswer": "C", "explanation": "The Congo River crosses the equator twice and is the deepest recorded river in the world.", "reference": ""}, {"id": 39, "question": "A Director is evaluating his department's performance using an objective framework that establishes Key Performance Indicators (KPIs). Which pillar of the FCSSIP-25 reform is the Director implementing?", "options": {"A": "Pillar 1: Capability Building", "B": "Pillar 2: Institutionalising a Performance Management System (PMS)", "C": "Pillar 3: IPPIS-HR Integration", "D": "Pillar 5: Digitalisation of Records"}, "correctAnswer": "B", "explanation": "Pillar 2 focuses on moving away from subjective appraisals like the APER to an objective PMS framework.", "reference": ""}, {"id": 40, "question": "Today marks the entry into force of the Nile River Basin Cooperative Framework Agreement (CFA). How many riparian countries negotiated this agreement?", "options": {"A": "Five countries", "B": "Six countries", "C": "Nine countries", "D": "Eleven countries"}, "correctAnswer": "C", "explanation": "The CFA was negotiated among nine Nile riparian countries.", "reference": ""}, {"id": 41, "question": "Nigeria achieved a significant macroeconomic milestone on October 24, 2025, intended to support foreign investment. What was this milestone?", "options": {"A": "Removal from the Financial Action Task Force (FATF) \"grey list\"", "B": "Admission as a permanent member of the G20", "C": "Launch of the African Central Bank (ACB) headquarters", "D": "Achieving a $1 trillion GDP milestone"}, "correctAnswer": "A", "explanation": "Nigeria was officially removed from the FATF grey list on October 24, 2025.", "reference": ""}, {"id": 42, "question": "A senior civil servant on Grade Level 16 in the FCTA consistently exhibits exceptional brilliance. Under discretionary powers exercised in October 2024, what reward was applied?", "options": {"A": "Automatic conversion to the Executive cadre", "B": "Special promotion to the rank of Director (GL 17)", "C": "Ten-year extension of mandatory service years", "D": "Cash award and a letter of commendation"}, "correctAnswer": "B", "explanation": "In October 2024, the Commission ratified the \"Special Promotion\" of five Deputy Directors to Directors for exceptional brilliance.", "reference": ""}, {"id": 43, "question": "A Director in a Federal Ministry discovers evidence of financial misappropriation and wants to report it safely. What specific policy must the Ministry have in place according to the Governance Code?", "options": {"A": "Transparency Accord", "B": "Whistleblowing Policy", "C": "Ethical Compliance Framework", "D": "Disclosure Mandate"}, "correctAnswer": "B", "explanation": "The Governance Code requires PSEs to implement a whistleblowing policy that allows for reporting wrongdoing without fear of retaliation.", "reference": ""}, {"id": 44, "question": "After a four-year suspension, the Abuja Light Rail (Metro) resumed passenger services on May 29, 2024. Which official extended the period for free travel until the end of 2024?", "options": {"A": "President Bola Tinubu", "B": "Minister Nyesom Wike", "C": "Atang Udo Samuel", "D": "Engr. Richard Dauda"}, "correctAnswer": "A", "explanation": "During the official re-launch, President Bola Tinubu extended the period for free travel on the Abuja Light Rail until the end of 2024.", "reference": ""}, {"id": 45, "question": "The African Union (AU) officially recognizes a specific number of Regional Economic Communities (RECs) as the primary \"building blocks\" of continental integration. How many RECs are recognized?", "options": {"A": "Five RECs", "B": "Six RECs", "C": "Eight RECs", "D": "Twelve RECs"}, "correctAnswer": "C", "explanation": "The AU officially recognizes eight RECs (UMA, COMESA, CEN-SAD, EAC, ECCAS, ECOWAS, IGAD, and SADC).", "reference": ""}, {"id": 46, "question": "Within the African Union Commission (AUC) structure, how many Commissioners are currently elected to serve following the 2018 institutional reforms?", "options": {"A": "Six Commissioners", "B": "Four Commissioners", "C": "Eight Commissioners", "D": "Ten Commissioners"}, "correctAnswer": "A", "explanation": "In November 2018, the AU Assembly reduced the number of commissioners from eight to six, effective from the 2021 elections.", "reference": ""}, {"id": 47, "question": "President Bola Tinubu’s appointment of Mandate Secretaries for the FCTA included the youngest appointee to head a secretariat. Who is this appointee?", "options": {"A": "Hon. Abdullahi Suleiman Ango", "B": "Dr. Danlami Hayyo", "C": "Bitrus Lawrence Garki", "D": "Barrister Chinedum Elechi"}, "correctAnswer": "C", "explanation": "Bitrus Lawrence Garki, appointed as the Mandate Secretary for Area Council Services, is the youngest in the current FCT administration.", "reference": ""}, {"id": 48, "question": "An indigenous Gbagyi community is being moved from the city centre to facilitate development. Within the FCTA structure, which department carries out this specific resettlement programme?", "options": {"A": "Department of Urban and Regional Planning", "B": "Department of Development Control", "C": "Department of Resettlement and Compensation", "D": "Satellite Towns Development Department"}, "correctAnswer": "C", "explanation": "The Department of Resettlement and Compensation is responsible for the resettlement of original inhabitants.", "reference": ""}, {"id": 49, "question": "According to the 2026 FG Proposed Budget assumptions, what is the conservative oil price benchmark used for fiscal planning?", "options": {"A": "$75.00 per barrel", "B": "$58.47 per barrel", "C": "$64.85 per barrel", "D": "$102.20 per barrel"}, "correctAnswer": "C", "explanation": "The 2026 proposed budget framework is built on a key assumption of $64.85 per barrel of oil.", "reference": ""}, {"id": 50, "question": "The African Union flag features a dark-green background with a circle of gold stars. What is the specific number of gold stars depicted on this flag?", "options": {"A": "54 stars", "B": "55 stars", "C": "50 stars", "D": "32 stars"}, "correctAnswer": "B", "explanation": "The flag features a circle of 55 five-pointed gold stars, representing the 55 Member States of the Union.", "reference": ""}];
+
+function mulberry32(a){return function(){var t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function seededShuffle(arr, seed){const rand=mulberry32(seed); const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
+function prepareQuestions(src){
+  const seed = Math.floor(Date.now()/60000);
+  const shuffledQ = seededShuffle(src, seed);
+  return shuffledQ.map((q,idx)=>{
+    const optionEntries = Object.entries(q.options).map(([key,text])=>({key,text}));
+    const shuffledOpts = seededShuffle(optionEntries, seed + q.id*97 + idx*17);
+    return {...q, optionsShuffled: shuffledOpts};
+  });
+}
+
+let questions = [];
+let answers = {};
+let visited = new Set();
+let current = 0;
+function initReview(){
+  questions = prepareQuestions(QUESTIONS_SRC);
+  answers = {};
+  visited = new Set([0]);
+  current = 0;
+  renderPalette(); renderQuestion();
+  document.getElementById('answeredCount').textContent='0';
+}
+function renderPalette(){
+  const box = document.getElementById('palette'); box.innerHTML='';
+  questions.forEach((q, idx)=>{
+    const btn=document.createElement('button'); btn.className='pill';
+    if(idx===current) btn.classList.add('current'); else if(answers[q.id]) btn.classList.add('answered'); else if(visited.has(idx)) btn.classList.add('visited');
+    btn.textContent = idx+1; btn.onclick=()=>{current=idx;visited.add(idx);renderPalette();renderQuestion();}; box.appendChild(btn);
+  });
+}
+function renderQuestion(){
+  const q=questions[current];
+  document.getElementById('qNumber').textContent=`Question ${current+1} of ${questions.length}`;
+  document.getElementById('visitState').textContent=answers[q.id]?'Answered':(visited.has(current)?'Visited':'Unanswered');
+  document.getElementById('qText').textContent=q.question;
+  const box=document.getElementById('optionsBox'); box.innerHTML='';
+  q.optionsShuffled.forEach((opt, idx)=>{
+    const lab=document.createElement('label'); lab.className='option'+(answers[q.id]===opt.key?' selected':'');
+    lab.innerHTML=`<input type="radio" name="q${q.id}" ${answers[q.id]===opt.key?'checked':''}><div><strong>${String.fromCharCode(65+idx)}.</strong> ${opt.text}</div>`;
+    lab.onclick=()=>{answers[q.id]=opt.key; visited.add(current); document.getElementById('answeredCount').textContent=Object.keys(answers).length; renderPalette(); renderQuestion();};
+    box.appendChild(lab);
+  });
+  const fb=document.getElementById('feedbackBox');
+  if(answers[q.id]){
+    const ans=answers[q.id];
+    fb.classList.remove('hidden');
+    fb.innerHTML=`<strong>${ans===q.correctAnswer?'Correct':'Not correct'}</strong><br>Correct answer: ${q.options[q.correctAnswer]}<br><br>${q.explanation}`;
+  } else fb.classList.add('hidden');
+  document.getElementById('prevBtn').disabled=current===0;
+  document.getElementById('nextBtn').disabled=current===questions.length-1;
+}
+function showSummary(){
+  let correct=0,wrong=0,blank=0;
+  questions.forEach(q=>{const a=answers[q.id]; if(!a) blank++; else if(a===q.correctAnswer) correct++; else wrong++;});
+  document.getElementById('score').textContent=`${correct} / ${questions.length}`;
+  document.getElementById('percent').textContent=((correct/questions.length)*100).toFixed(0)+'%';
+  document.getElementById('correctTotal').textContent=correct;
+  document.getElementById('wrongTotal').textContent=wrong;
+  document.getElementById('blankTotal').textContent=blank;
+  document.getElementById('examView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+}
+document.getElementById('startBtn').onclick=()=>{document.getElementById('startView').classList.add('hidden'); document.getElementById('examView').classList.remove('hidden'); initReview();};
+document.getElementById('prevBtn').onclick=()=>{if(current>0){current--;visited.add(current);renderPalette();renderQuestion();}};
+document.getElementById('nextBtn').onclick=()=>{if(current<questions.length-1){current++;visited.add(current);renderPalette();renderQuestion();}};
+document.getElementById('finishBtn').onclick=showSummary;
+document.getElementById('retakeBtn').onclick=()=>{document.getElementById('resultView').classList.add('hidden'); document.getElementById('examView').classList.remove('hidden'); initReview();};
+</script></body></html>
